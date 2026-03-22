@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Jose & Jazmin</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #f5f0e6, #e8dcc7);
+  font-family: 'Georgia', serif;
+  overflow: hidden;
+}
+
+.container {
+  text-align: center;
+}
+
+/* Click text */
+.click-text {
+  font-size: 26px;
+  margin-bottom: 20px;
+  animation: pulse 1.5s infinite;
+  color: #5a4633;
+}
+
+@keyframes pulse {
+  0% {opacity: 0.5;}
+  50% {opacity: 1;}
+  100% {opacity: 0.5;}
+}
+
+/* Envelope base */
+.envelope {
+  position: relative;
+  width: 340px;
+  height: 220px;
+  background: #e6d3b3;
+  border-radius: 8px;
+  cursor: pointer;
+  perspective: 1000px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Flap */
+.flap {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #d2b48c;
+  clip-path: polygon(0 0, 50% 60%, 100% 0);
+  transform-origin: top;
+  transition: transform 1s ease;
+  z-index: 3;
+}
+
+/* Inner card container */
+.card-wrapper {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Card */
+.card {
+  position: absolute;
+  width: 90%;
+  left: 5%;
+  top: 60%;
+  transform: translateY(100%);
+  transition: transform 1.2s ease, opacity 1.2s ease;
+  opacity: 0;
+  border-radius: 8px;
+}
+
+/* Open state */
+.open .flap {
+  transform: rotateX(180deg);
+}
+
+.open .card {
+  transform: translateY(-20%);
+  opacity: 1;
+}
+
+/* Fade background effect */
+.overlay {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0);
+  transition: background 1s ease;
+  pointer-events: none;
+}
+
+.open-overlay {
+  background: rgba(0,0,0,0.3);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="container">
+  <div class="click-text" id="clickText">Click to Open</div>
+
+  <div class="envelope" onclick="openInvite(this)">
+    <div class="flap"></div>
+
+    <div class="card-wrapper">
+      <img src="https://imgur.com/a/mmMqN4X2.png' class="card">
+    </div>
+  </div>
+</div>
+
+<script>
+function openInvite(el) {
+  el.classList.add("open");
+  document.getElementById("clickText").style.display = "none";
+  document.getElementById("overlay").classList.add("open-overlay");
+}
+</script>
+
+</body>
+</html>
